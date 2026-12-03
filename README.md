@@ -10,7 +10,7 @@
 - [Astro](https://astro.build) 7 — статический сайтогенератор
 - [Markdown](https://daringfireball.net/projects/markdown/) — контент страниц (`src/pages/*.md`)
 - [mishka-ds](https://github.com/jtprogru/mishka-ds) — дизайн-система «Мишка на сервере»: цвет, шрифты, шкала, печать
-- Чистый CSS, без JS-фреймворков; единственный inline-скрипт — переключатель темы
+- Чистый CSS, без JS-фреймворков; тема применяется inline-скриптом до отрисовки страницы
 - [bun](https://bun.sh) — зависимости, запуск и сборка
 - `make` — раннер локальных команд, они же используются в CI
 - [markdownlint-cli2](https://github.com/DavidAnson/markdownlint-cli2) — линт контента
@@ -19,7 +19,7 @@
 ## Структура
 
 - `src/pages/` — страницы резюме (`index`, `experience`, `skills`, `projects`, `publications`, `education`, `awards`, `interests`, `privacy`) и кастомная `404.astro`
-- `src/layouts/Page.astro` — общий layout: head/meta, шрифты, переключатель темы (light/system/dark), Яндекс.Метрика
+- `src/layouts/Page.astro` — общий layout: head/meta, шрифты, кнопка переключения темы по кругу (системная → светлая → тёмная → системная), Яндекс.Метрика
 - `src/components/` — `Header.astro`, `Footer.astro`, `Seo.astro`
 - `src/data/person.ts` — единый источник профилей и данных о сущности (футер + JSON-LD)
 - `src/styles/global.css` — локальный слой поверх дизайн-системы: профиль, шапка, подвал, контентные страницы

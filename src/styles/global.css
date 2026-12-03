@@ -235,35 +235,6 @@ th {
   border-bottom-color: var(--primary);
 }
 
-/* Переключатель тем — три состояния в одной обойме, поэтому класс свой:
-   .theme-toggle в системе занят одиночной кнопкой-циклом. */
-.theme-switch {
-  display: inline-flex;
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-sm);
-  overflow: hidden;
-}
-.theme-switch button {
-  color: var(--fg-muted);
-  width: 32px;
-  height: 32px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: color 0.15s ease, background 0.15s ease;
-}
-.theme-switch button + button {
-  border-left: 1px solid var(--rule);
-}
-.theme-switch button:hover {
-  color: var(--primary);
-}
-.theme-switch button[aria-pressed="true"] {
-  color: var(--primary);
-  background: color-mix(in srgb, var(--primary) 12%, transparent);
-}
-.theme-switch svg { width: 16px; height: 16px; }
-
 /* === Footer ===
    Тёмный подвал на светлой странице — намеренное отступление (BRAND §2):
    он отделяет контакты от содержания резюме. */
@@ -334,8 +305,7 @@ dd {
 
 @media print {
   .site-header,
-  .site-footer,
-  .theme-switch {
+  .site-footer {
     display: none !important;
   }
 

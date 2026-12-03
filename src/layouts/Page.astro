@@ -45,23 +45,45 @@ const works = Astro.props.works ?? frontmatter?.works ?? [];
     <script is:inline>
       (function () {
         const root = document.documentElement;
-        let mode = "system";
+        const mq = window.matchMedia("(prefers-color-scheme: dark)");
+        const next = { auto: "light", light: "dark", dark: "auto" };
+        const labels = {
+          auto: "Тема: системная. Переключить на светлую",
+          light: "Тема: светлая. Переключить на тёмную",
+          dark: "Тема: тёмная. Переключить на системную",
+        };
+        let mode = "auto";
         try {
           const stored = localStorage.getItem("theme");
           if (stored === "light" || stored === "dark") mode = stored;
         } catch (_) {}
-        root.dataset.themeMode = mode;
-
-        const mq = window.matchMedia("(prefers-color-scheme: dark)");
         const apply = () => {
-          if (root.dataset.themeMode === "system") {
-            root.dataset.theme = mq.matches ? "dark" : "light";
-          } else {
-            root.dataset.theme = root.dataset.themeMode;
-          }
+          root.dataset.themePref = mode;
+          root.dataset.theme = mode === "auto" ? (mq.matches ? "dark" : "light") : mode;
         };
         apply();
-        mq.addEventListener("change", apply);
+        mq.addEventListener("change", () => {
+          if (mode === "auto") apply();
+        });
+
+        document.addEventListener("DOMContentLoaded", () => {
+          const button = document.querySelector("[data-theme-toggle]");
+          if (!button) return;
+          const updateLabel = () => {
+            button.title = labels[mode];
+            button.setAttribute("aria-label", labels[mode]);
+          };
+          updateLabel();
+          button.addEventListener("click", () => {
+            mode = next[mode];
+            apply();
+            updateLabel();
+            try {
+              if (mode === "auto") localStorage.removeItem("theme");
+              else localStorage.setItem("theme", mode);
+            } catch (_) {}
+          });
+        });
       })();
     </script>
   </head>
