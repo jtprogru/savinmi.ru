@@ -9,3 +9,4 @@ dist/
 
 # Артефакт make dependency-snapshot
 dependency-snapshot.json
+.claude/settings.local.json
