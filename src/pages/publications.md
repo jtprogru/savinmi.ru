@@ -33,6 +33,9 @@ works:
       url: https://devrel.ru/komuniti-zhivet-esli-rabota
       type: Article
       publisher: DevRel.ru
+    - name: "Облачные дебаты: одно облако или несколько"
+      url: https://mws.ru/events/cloud-debates041226/
+      role: contributor
     - name: "Личная база знаний. Что это за зверь такой…"
       url: https://jtprogru.github.io/pkbd/
       type: PresentationDigitalDocument
@@ -65,6 +68,7 @@ works:
 
 ## Выступления и лекции
 
+- **[Облачные дебаты](https://mws.ru/events/cloud-debates041226/)** — 4 декабря 2026, Москва. Участвую от h3llo.cloud во втором туре: спорим, выгоднее ли компании с сильной инженерной культурой строить платформу в одном облаке или использовать несколько.
 - **Avito TechPR DrinkUP** — «Запуск внутреннего SRE-комьюнити», внутреннее мероприятие Авито. Саму презентацию отдаю индивидуально по запросу, публичные материалы к докладу — [в канале](https://t.me/jtprogru_channel/4433). Тему я потом развернул сильно шире доклада в [статье на DevRel.ru](https://devrel.ru/komuniti-zhivet-esli-rabota).
 - **РТУ МИРЭА** — «Личная база знаний. Что это за зверь такой…», лекция для студентов, 2025. [Слайды открыты](https://jtprogru.github.io/pkbd/): путь от данных к информации, знанию и impact, инструменты и плагины Obsidian, методики Zettelkasten и PARA, и почему заводить базу стоит сейчас, а не когда-нибудь потом.
 
