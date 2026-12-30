@@ -16,13 +16,6 @@ const nav = [
 <header class="site-header">
   <div class="site-header__inner">
     <a href="/" class="site-title">Михаил Савин</a>
-    <nav class="site-nav" aria-label="Основная навигация">
-      {nav.map((item) => (
-        <a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>
-          {item.label}
-        </a>
-      ))}
-    </nav>
     <button class="theme-toggle" data-theme-toggle type="button" aria-label="Переключить тему" title="Переключить тему">
       <span class="theme-toggle__icon" data-icon="sun" aria-hidden="true">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -42,5 +35,12 @@ const nav = [
         </svg>
       </span>
     </button>
+    <nav class="site-nav" aria-label="Основная навигация">
+      {nav.map((item) => (
+        <a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>
+          {item.label}
+        </a>
+      ))}
+    </nav>
   </div>
 </header>

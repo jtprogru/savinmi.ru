@@ -169,9 +169,6 @@ th {
 .site-header {
   background: var(--bg);
   border-bottom: 1px solid var(--border);
-  position: sticky;
-  top: 0;
-  z-index: 10;
 }
 
 .site-header__inner {
@@ -180,20 +177,15 @@ th {
   padding: var(--gap-sm) var(--gap-md);
   display: flex;
   align-items: center;
-  gap: var(--gap-md);
+  gap: var(--gap-xs) var(--gap-md);
   flex-wrap: wrap;
 }
 
-/* Обвязка не подчёркивается ни в покое, ни под курсором: в базе системы
-   у ссылки underline появляется на :hover, а имя, меню и иконки — не проза. */
-.site-title,
 .site-title:hover,
-.site-nav a:hover,
-.social a:hover {
-  text-decoration: none;
-}
+.social a:hover { text-decoration: none; }
 
 .site-title {
+  margin-inline-end: auto;
   font-weight: var(--fw-bold);
   font-size: var(--fs-base);
   color: var(--fg);
@@ -204,12 +196,13 @@ th {
   display: flex;
   flex-wrap: wrap;
   gap: var(--gap-xs) var(--gap-md);
-  flex: 1;
+  /* Если меню не входит целиком, оно получает всю следующую строку. */
+  flex: 1 1 max-content;
+  min-width: 0;
 }
 
 .site-nav a {
   color: var(--fg-muted);
-  text-decoration: none;
   font-size: var(--fs-sm);
   padding-block: var(--gap-xs);
 }
@@ -220,6 +213,16 @@ th {
   text-underline-offset: 0.2em;
 }
 .site-nav a[aria-current="page"]:hover { background: var(--nav-current-hover-bg); }
+
+@media (hover: none), (any-pointer: coarse) {
+  .site-title, .site-nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: var(--touch-target);
+    min-block-size: var(--touch-target);
+  }
+}
 
 /* === Footer ===
    Тёмный подвал на светлой странице — намеренное отступление (BRAND §2):
