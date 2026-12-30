@@ -219,6 +219,8 @@ th {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+  }
+  .site-title, .site-nav a, .social a {
     min-inline-size: var(--touch-target);
     min-block-size: var(--touch-target);
   }
@@ -245,6 +247,7 @@ th {
 }
 .site-footer a { color: var(--resume-footer-fg); }
 .site-footer a:hover { color: var(--accent-300); }
+.site-footer a:focus-visible { outline-color: currentColor; }
 
 .social {
   display: flex;
@@ -262,7 +265,6 @@ th {
   transition: color var(--transition), background var(--transition);
 }
 .social a:hover {
-  color: var(--accent-300);
   background: color-mix(in srgb, var(--accent-300) 10%, transparent);
 }
 .social svg { width: 20px; height: 20px; }
@@ -270,6 +272,10 @@ th {
 .copyright {
   color: color-mix(in srgb, var(--resume-footer-fg) 60%, transparent);
   font-size: var(--fs-xs);
+}
+
+@media (prefers-contrast: more) {
+  .copyright { color: inherit; }
 }
 
 /* === Списки определений remark-deflist в projects.md === */
