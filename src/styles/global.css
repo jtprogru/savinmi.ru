@@ -6,22 +6,10 @@
    Здесь остаётся только то, чего в системе нет, — резюмешный профиль,
    шапка, подвал и разметка контентных страниц, которые Astro отдаёт
    голым markdown, без обёртки .md-content.
-
-   Своих цветов, шрифтов и кеглей тут не объявляется: любое значение —
-   var() на токен. Единственное исключение — ширина полосы, см. ниже.
-   Имена --rule, --link, --primary, --font-text приходят из compat.css
-   пакета; переезд на канонические (--border, --accent, --font-sans) —
-   отдельный шаг, когда будет удобно.
    ============================================================ */
 
 :root {
-  /* Полоса резюме. Токен системы --content-width (720px) рассчитан на длинную
-     прозу блога; резюме — это списки, определения и таблицы, им тесно в
-     блоговой колонке. Отсюда своя ширина: заметно шире 720, но далеко от
-     блогового --container-width (1200px), чтобы строка не становилась
-     полотном. Единственное локальное значение размера на весь файл;
-     шапка, контент и подвал выравниваются по нему. */
-  --page-width: 880px;
+  --page-width: var(--resume-width, 880px);
 }
 
 /* Фон за пределами документа — иначе overscroll на iOS показывает белое. */
@@ -38,7 +26,7 @@ main {
   width: 100%;
   max-width: var(--page-width);
   margin: 0 auto;
-  padding: 2rem 1rem 3rem;
+  padding: var(--page-pad-block) var(--gap-md);
 }
 
 /* === Typography ===
@@ -46,56 +34,54 @@ main {
    Кегль берётся со шкалы Major Third: резюме читают быстро, поэтому
    заголовки на ступень ниже блоговых. */
 
-h1 { font-size: var(--fs-2xl); margin: 0 0 1rem; }
-h2 { font-size: var(--fs-xl);  margin: 2.4em 0 0.8em; }
-h3 { font-size: var(--fs-md);  margin: 1.8em 0 0.6em; }
-h4 { font-size: var(--fs-base); margin: 1.4em 0 0.4em; }
+h1 { font-size: var(--fs-2xl); margin-bottom: var(--gap-md); }
+h2 { font-size: var(--fs-xl); margin-block: var(--gap-xl) var(--gap-md); }
+h3 { font-size: var(--fs-md); margin-block: var(--gap-lg) var(--gap-sm); }
+h4 { font-size: var(--fs-base); margin-block: var(--gap-md) var(--gap-xs); }
 
-p { margin: 0 0 1em; }
+p { margin-bottom: var(--gap-md); }
 
-ul, ol { padding-left: 1.5em; margin: 0 0 1em; }
-li { margin: 0.25em 0; }
+ul, ol { padding-left: var(--gap-lg); margin: 0 0 var(--gap-md); }
+li { margin-block: var(--gap-xs); }
 
 /* В прозе ссылка подчёркнута всегда: на странице резюме их много и они
    должны читаться как ссылки без наведения. */
-a {
-  color: var(--link);
+main a, .copyright a {
+  color: var(--accent);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
-  transition: color 0.15s ease;
+  transition: color var(--transition);
 }
-a:hover { color: var(--link-hover); }
+main a:hover { color: var(--accent-hover); }
 
 blockquote {
-  margin: 1em 0;
-  padding: 0.4em 1em;
-  border-left: 4px solid var(--primary);
-  background: color-mix(in srgb, var(--primary) 6%, transparent);
+  padding: var(--gap-sm) var(--gap-md);
+  background: var(--bg-sunken);
   color: var(--fg-muted);
 }
 
 /* === Code === */
 
 code, pre {
-  font-family: var(--font-code);
+  font-family: var(--font-mono);
   font-size: 0.9em;
 }
 
 code {
   background: var(--code-bg);
   color: var(--code-fg);
-  padding: 0.1em 0.35em;
+  padding: 0 var(--gap-xs);
   border-radius: var(--radius-sm);
 }
 
 pre {
   background: var(--code-bg);
   color: var(--code-fg);
-  padding: 0.9em 1em;
+  padding: var(--gap-md);
   border-radius: var(--radius-sm);
   overflow-x: auto;
-  margin: 1em 0;
+  margin: var(--gap-md) 0;
 }
 
 pre code {
@@ -109,16 +95,16 @@ pre code {
 table {
   width: 100%;
   border-collapse: collapse;
-  margin: 1em 0;
+  margin: var(--gap-md) 0;
 }
 th, td {
-  padding: 0.5em 0.75em;
-  border-bottom: 1px solid var(--rule);
+  padding: var(--gap-sm) var(--gap-md);
+  border-bottom: 1px solid var(--border);
   text-align: left;
 }
 th {
-  background: var(--rule);
-  font-weight: 600;
+  background: var(--bg-sunken);
+  font-weight: var(--fw-bold);
 }
 
 /* === Профиль на главной ===
@@ -128,8 +114,8 @@ th {
 .hero {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
-  margin: 0 0 2rem;
+  gap: var(--gap-md);
+  margin-bottom: var(--gap-xl);
 }
 
 /* flex: 1 — не косметика. Без роста блок садится ровно на max-content, а
@@ -146,11 +132,11 @@ th {
    (узкий экран), «·» уезжает вниз вместе с ником, а не висит в конце. */
 .hero__nick { white-space: nowrap; }
 
-.hero h1 { margin: 0 0 0.3rem; }
+.hero h1 { margin-bottom: var(--gap-xs); }
 
 .hero__role {
   margin: 0;
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   font-size: var(--fs-sm);
   color: var(--fg-muted);
 }
@@ -170,32 +156,31 @@ th {
   height: 96px;
   border-radius: 50%;
   object-fit: cover;
-  border: 1px solid var(--rule);
+  border: 1px solid var(--border);
 }
 
 @media (min-width: 640px) {
-  .hero { gap: 1.5rem; }
+  .hero { gap: var(--gap-lg); }
   .avatar { width: 116px; height: 116px; }
 }
 
 /* === Header === */
 
 .site-header {
-  background: color-mix(in srgb, var(--header-bg) 88%, transparent);
-  border-bottom: 1px solid var(--rule);
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
   position: sticky;
   top: 0;
   z-index: 10;
-  backdrop-filter: blur(6px);
 }
 
 .site-header__inner {
   max-width: var(--page-width);
   margin: 0 auto;
-  padding: 0.75rem 1rem;
+  padding: var(--gap-sm) var(--gap-md);
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: var(--gap-md);
   flex-wrap: wrap;
 }
 
@@ -209,7 +194,7 @@ th {
 }
 
 .site-title {
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   font-size: var(--fs-base);
   color: var(--fg);
   white-space: nowrap;
@@ -218,7 +203,7 @@ th {
 .site-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 0.75rem;
+  gap: var(--gap-xs) var(--gap-md);
   flex: 1;
 }
 
@@ -226,24 +211,24 @@ th {
   color: var(--fg-muted);
   text-decoration: none;
   font-size: var(--fs-sm);
-  padding: 0.25rem 0;
-  border-bottom: 2px solid transparent;
+  padding-block: var(--gap-xs);
 }
-.site-nav a:hover { color: var(--primary); }
+.site-nav a:hover { color: var(--accent-hover); }
 .site-nav a[aria-current="page"] {
-  color: var(--primary);
-  border-bottom-color: var(--primary);
+  color: var(--nav-current-fg);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
+.site-nav a[aria-current="page"]:hover { background: var(--nav-current-hover-bg); }
 
 /* === Footer ===
    Тёмный подвал на светлой странице — намеренное отступление (BRAND §2):
    он отделяет контакты от содержания резюме. */
 
 .site-footer {
-  background: var(--footer-bg);
-  color: var(--footer-fg);
-  padding: 2rem 1rem;
-  margin-top: 3rem;
+  background: var(--resume-footer-bg);
+  color: var(--resume-footer-fg);
+  margin-top: var(--gap-xl);
   font-size: var(--fs-sm);
 }
 .site-footer__inner {
@@ -251,16 +236,17 @@ th {
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: var(--gap-md);
+  padding: var(--page-pad-block) var(--gap-md);
   align-items: center;
 }
-.site-footer a { color: var(--footer-fg); }
+.site-footer a { color: var(--resume-footer-fg); }
 .site-footer a:hover { color: var(--accent-300); }
 
 .social {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: var(--gap-md);
   justify-content: center;
 }
 .social a {
@@ -270,9 +256,7 @@ th {
   width: 36px;
   height: 36px;
   border-radius: var(--radius-sm);
-  color: var(--footer-fg);
-  text-decoration: none;
-  transition: color 0.15s ease, background 0.15s ease;
+  transition: color var(--transition), background var(--transition);
 }
 .social a:hover {
   color: var(--accent-300);
@@ -281,19 +265,19 @@ th {
 .social svg { width: 20px; height: 20px; }
 
 .copyright {
-  color: color-mix(in srgb, var(--footer-fg) 60%, transparent);
+  color: color-mix(in srgb, var(--resume-footer-fg) 60%, transparent);
   font-size: var(--fs-xs);
 }
 
-/* === Definition lists (используются в projects.md, awards.md) === */
+/* === Списки определений remark-deflist в projects.md === */
 
-dl { margin: 1em 0; }
+dl { margin-block: var(--gap-md); }
 dt {
-  font-weight: 600;
-  margin-top: 0.8em;
+  font-weight: var(--fw-bold);
+  margin-top: var(--gap-md);
 }
 dd {
-  margin-left: 1.25em;
+  margin-left: var(--gap-lg);
   color: var(--fg-muted);
 }
 
@@ -318,9 +302,7 @@ dd {
 /* === Mobile === */
 
 @media (max-width: 640px) {
-  main { padding: 1.5rem 1rem 2rem; }
+  main { padding-block: var(--gap-lg) var(--gap-xl); }
   h1 { font-size: var(--fs-xl); }
   h2 { font-size: var(--fs-lg); }
-  .site-header__inner { padding: 0.6rem 1rem; }
-  .site-nav { font-size: var(--fs-sm); }
 }
