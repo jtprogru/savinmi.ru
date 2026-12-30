@@ -116,7 +116,9 @@ const works = Astro.props.works ?? frontmatter?.works ?? [];
           </div>
         )
       }
-      <slot />
+      <div class="md-content">
+        <slot />
+      </div>
     </main>
     <Footer />
 

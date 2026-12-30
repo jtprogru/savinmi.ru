@@ -3,9 +3,7 @@
 
    Цвет, шрифты, шкала кегля, ритм, печать и базовый reset приезжают из
    пакета: vendor/mishka-ds, импортируется в Page.astro до этого файла.
-   Здесь остаётся только то, чего в системе нет, — резюмешный профиль,
-   шапка, подвал и разметка контентных страниц, которые Astro отдаёт
-   голым markdown, без обёртки .md-content.
+   Здесь — профиль, шапка, подвал и компактная типографика резюме.
    ============================================================ */
 
 :root {
@@ -27,85 +25,16 @@ main {
   max-width: var(--page-width);
   margin: 0 auto;
   padding: var(--page-pad-block) var(--gap-md);
+  overflow-wrap: anywhere;
 }
 
-/* === Typography ===
-   Reset системы обнуляет отступы блоков — ритм страницы задаётся здесь.
-   Кегль берётся со шкалы Major Third: резюме читают быстро, поэтому
-   заголовки на ступень ниже блоговых. */
-
-h1 { font-size: var(--fs-2xl); margin-bottom: var(--gap-md); }
-h2 { font-size: var(--fs-xl); margin-block: var(--gap-xl) var(--gap-md); }
-h3 { font-size: var(--fs-md); margin-block: var(--gap-lg) var(--gap-sm); }
-h4 { font-size: var(--fs-base); margin-block: var(--gap-md) var(--gap-xs); }
-
-p { margin-bottom: var(--gap-md); }
-
-ul, ol { padding-left: var(--gap-lg); margin: 0 0 var(--gap-md); }
-li { margin-block: var(--gap-xs); }
-
-/* В прозе ссылка подчёркнута всегда: на странице резюме их много и они
-   должны читаться как ссылки без наведения. */
-main a, .copyright a {
-  color: var(--accent);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-  transition: color var(--transition);
-}
-main a:hover { color: var(--accent-hover); }
-
-blockquote {
-  padding: var(--gap-sm) var(--gap-md);
-  background: var(--bg-sunken);
-  color: var(--fg-muted);
-}
-
-/* === Code === */
-
-code, pre {
-  font-family: var(--font-mono);
-  font-size: 0.9em;
-}
-
-code {
-  background: var(--code-bg);
-  color: var(--code-fg);
-  padding: 0 var(--gap-xs);
-  border-radius: var(--radius-sm);
-}
-
-pre {
-  background: var(--code-bg);
-  color: var(--code-fg);
-  padding: var(--gap-md);
-  border-radius: var(--radius-sm);
-  overflow-x: auto;
-  margin: var(--gap-md) 0;
-}
-
-pre code {
-  background: none;
-  padding: 0;
-  border-radius: 0;
-}
-
-/* === Tables === */
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: var(--gap-md) 0;
-}
-th, td {
-  padding: var(--gap-sm) var(--gap-md);
-  border-bottom: 1px solid var(--border);
-  text-align: left;
-}
-th {
-  background: var(--bg-sunken);
-  font-weight: var(--fw-bold);
-}
+/* Резюме плотнее статьи. Кегль и интерлиньяж для экрана и бумаги берём у body. */
+.md-content { font-size: inherit; line-height: inherit; }
+h1 { font-size: var(--fs-2xl); }
+.md-content h2 { font-size: var(--fs-xl); }
+.md-content h3 { font-size: var(--fs-md); }
+.md-content h4 { font-size: var(--fs-base); }
+.md-content a strong { color: inherit; }
 
 /* === Профиль на главной ===
    Портрет и имя одним блоком, чтобы страница не начиналась
@@ -143,13 +72,13 @@ th {
 
 /* Ник — моноширинный, но без «коробки»: она перегружает блок. */
 .hero__role code {
-  background: none;
-  padding: 0;
+  font-family: var(--font-mono);
   font-size: 0.95em;
   color: inherit;
 }
 
-/* Портрет — LCP-элемент, размеры заданы в разметке, без CLS. */
+/* Не даём flex-контейнеру сжать портрет в овал. */
+.hero picture { flex-shrink: 0; }
 .avatar {
   display: block;
   width: 96px;
@@ -274,6 +203,8 @@ th {
   font-size: var(--fs-xs);
 }
 
+.copyright a { text-decoration: underline; }
+
 @media (prefers-contrast: more) {
   .copyright { color: inherit; }
 }
@@ -313,5 +244,5 @@ dd {
 @media (max-width: 640px) {
   main { padding-block: var(--gap-lg) var(--gap-xl); }
   h1 { font-size: var(--fs-xl); }
-  h2 { font-size: var(--fs-lg); }
+  .md-content h2 { font-size: var(--fs-lg); }
 }
