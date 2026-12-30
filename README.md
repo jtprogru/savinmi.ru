@@ -33,17 +33,13 @@
 
 ## Дизайн-система
 
-Цвет, шрифты, типографическая шкала, ритм, reset и печатный слой приходят из [mishka-ds](https://github.com/jtprogru/mishka-ds) — сабмодуль в `vendor/mishka-ds`. Своих значений сайт не объявляет: в `src/styles/global.css` любой цвет и размер — это `var()` на токен. Правка палитры делается в пакете, а не здесь.
+`make dev` и `make build` вызывают `make ds`: npm собирает сабмодуль и проверяет контраст палитры. Алиас `@jtprogru/mishka-ds/styles.css` в `astro.config.mjs` указывает на полный `vendor/mishka-ds/dist/styles/index.css`. `Page.astro` импортирует его перед `src/styles/global.css`. Не копируйте `dist` и шрифты в проект и не правьте сгенерированные файлы.
 
-Пакета нет в npm, а собранный CSS в его репозитории не коммитится, поэтому он собирается своим `npm` перед сборкой сайта — это делает `make ds`, от которого зависят `make dev` и `make build`. Импортное имя `@jtprogru/mishka-ds/styles.css` держится алиасом в `astro.config.mjs`: зависимость `file:` bun копирует в `node_modules`, и копия протухала бы при каждой пересборке пакета.
-
-Сборка пакета гоняет проверку контрастов. Если правка токенов уронила пару ниже WCAG AA, сайт не соберётся — так и задумано.
-
-Старые имена токенов (`--rule`, `--link`, `--primary`, `--font-text`) продолжают работать через `compat.css` пакета. Переезд на канонические (`--border`, `--accent`, `--font-sans`) — отдельный шаг.
+В [mishka-ds](https://github.com/jtprogru/mishka-ds/blob/c595858/MIGRATION.md#резюме-savinmiru--astro) живут роли цветов и размеров, шрифты, стили Markdown (`.md-content`) и печатная палитра. В Astro остаются профиль, навигация, инверсный подвал, списки определений и компактная типографика резюме. Ширину всех трёх частей страницы задаёт `--resume-width`.
 
 ## Локальная разработка
 
-Требуется [bun](https://bun.sh) 1.3+, Node.js 24+ (для сборки дизайн-системы) и `make`.
+Для сборки как в CI нужны [Bun](https://bun.sh) из поля `packageManager` в `package.json`, Node.js 24 с npm и `make`.
 
 ```sh
 git clone --recurse-submodules https://github.com/jtprogru/savinmi.ru.git
@@ -69,7 +65,50 @@ make distclean           # то же плюс оба ./node_modules
 
 Зависимости переустанавливаются только когда `package.json` или `bun.lock` новее `node_modules`. В CI (`CI=true`) установка идёт с `--frozen-lockfile`.
 
-Обновить дизайн-систему до свежего коммита: `git -C vendor/mishka-ds pull origin main` и закоммитить сдвинувшийся указатель сабмодуля.
+## Обновление mishka-ds
+
+Из корня чистого клона в отдельной ветке. Если `status` показывает изменения в сайте или сабмодуле, остановитесь. Для следующего обновления замените SHA в примере на проверенный коммит.
+
+```sh
+d=vendor/mishka-ds
+git status --short
+git submodule update --init --recursive
+git -C "$d" status --short
+bun install --frozen-lockfile
+make check
+git -C "$d" fetch origin
+git -C "$d" switch --detach c595858a158722b11f3cc2c8131f6ba58cc68967
+make check
+test -s "$d/dist/styles/index.css"
+git diff --submodule=short -- "$d"
+```
+
+### Проверка локальной сборки
+
+CI запускает линт и сборку. Браузерные проверки запускайте отдельно из корня сайта. Chromium нужен один раз для каждой версии Playwright из сабмодуля.
+
+```sh
+make check
+(cd vendor/mishka-ds && npx playwright install chromium --only-shell)
+node vendor/mishka-ds/tests/consumers/check.mjs astro dist
+node scripts/check-navigation.mjs
+```
+
+[Тест Astro](https://github.com/jtprogru/mishka-ds/blob/c595858/tests/consumers/check.mjs) проверяет обе темы и часть стилей печати. [Тест навигации](scripts/check-navigation.mjs) на том же `dist` проверяет якорь Comlogic и 18 переходов Shift+Tab на странице сертификатов при 320 × 640. `make test-consumers` внутри DS работает с закреплёнными клонами, а не с локальной сборкой.
+
+Вручную проверьте меню, пропуск навигации, переключение темы и фокус в Chromium и WebKit, в том числе при 200% масштабе. Откройте предпросмотр печати главной, опыта и проектов из обеих тем: A4, читаемый адрес Telegram на главной, заголовки рядом с текстом, нет пустых листов.
+
+### Откат
+
+Если только переключили SHA и ещё не добавляли указатель в индекс, вернитесь к закреплённой версии: `git submodule update --init --recursive`, затем `make check`.
+
+После слияния отменяйте весь PR, а не один указатель под новыми стилями: `git revert <sha>` для squash или `git revert -m 1 <merge-sha>` для merge-коммита, где первый родитель — прежняя `main`. После полного отката [миграции #205](https://github.com/jtprogru/savinmi.ru/issues/205) проверьте:
+
+```sh
+git submodule update --init --recursive
+git -C vendor/mishka-ds rev-parse --short HEAD  # efd11d5
+make check
+```
 
 ## SEO и индексация
 

@@ -88,8 +88,9 @@ const works = Astro.props.works ?? frontmatter?.works ?? [];
     </script>
   </head>
   <body>
+    <a class="skip-link" href="#content">К содержимому</a>
     <Header />
-    <main>
+    <main id="content" tabindex="-1">
       {
         pageType === "profile" && (
           <div class="hero">
@@ -115,7 +116,9 @@ const works = Astro.props.works ?? frontmatter?.works ?? [];
           </div>
         )
       }
-      <slot />
+      <div class="md-content">
+        <slot />
+      </div>
     </main>
     <Footer />
 
