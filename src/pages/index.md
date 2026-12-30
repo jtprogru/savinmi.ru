@@ -5,7 +5,7 @@ description: Михаил Савин (Савин Михаил) — Lead SRE, р�
 pageType: profile
 ---
 
-Михаил Савин — **Lead SRE**, в эксплуатации с 2014 (а в целом в ИТ с 2003). Сейчас отвечаю за надёжность облака в [h3llo.cloud](https://h3llo.cloud), состою в программном комитете [DevOpsConf](https://devopsconf.io/) и развиваю открытый проект [**The Way of SRE**](https://jtprogru.github.io/The-Way-of-SRE/).
+Михаил Савин — **Lead SRE**, в эксплуатации с 2014 (а в целом в ИТ с 2003). Сейчас отвечаю за надёжность облака в [h3llo.cloud](https://h3llo.cloud), состою в программном комитете [DevOpsConf](https://devopsconf.io/) и развиваю открытый проект [**The Way of SRE**](https://sre.jtprog.ru/).
 
 Родом из небольшой [деревушки](https://yandex.ru/maps/-/CCURQ0UwdD); сейчас то, что я делаю, помогает миллионам пользователей. В общении — **на ты**: проще обсуждать дело, когда все на одном уровне.
 

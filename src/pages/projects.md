@@ -10,7 +10,7 @@ description: Pet-проекты Михаила Савина — open-source ут
 
 ## Избранное
 
-[**The Way of SRE**](https://github.com/jtprogru/The-Way-of-SRE) — *Docs*
+[**The Way of SRE**](https://sre.jtprog.ru/) — *Docs*
 :   Подборка материалов и заметок для тех, кто развивается в SRE-направлении.
 
 [**srekit**](https://github.com/jtprogru/srekit) — *Go*
